@@ -106,6 +106,16 @@ Top to bottom it's a single Rust process: a `prism`/`crossterm` terminal UI sitt
 
 The most useful places to help: porting a new chipset driver (bring an adapter and its Linux driver source), the wide-channel PHY sequences, the MitM engine that would unlock full KRACK and the FragAttacks design flaws, sharper 6 GHz on the MT7921AU — and bug reports from radios we've never held.
 
+## Acknowledgements & provenance
+
+mantis-cli stands on work by others, and tries to be explicit about it:
+
+- **Upstream.** Parts of the Rust sources derive from the MIT-licensed project by **RLabs Inc.** (© 2025–2026). That license is preserved verbatim in [LICENSE-MIT](LICENSE-MIT); NoirVector's own changes and additions are © 2026 NoirVector.
+- **Vendored driver.** The default build compiles and links the **RTL8821AU userspace driver** (GPL-2.0) in [`vendor/rtl8821au/`](vendor/rtl8821au/), originating from [jacobyoby/rtl8821au-macos](https://github.com/jacobyoby/rtl8821au-macos), with its own `LICENSE`, `PROVENANCE.md` and the embedded Realtek firmware redistribution license.
+- **Crates.** Third-party Rust crates — including `rlabs-prism`, the published TUI framework — come from crates.io under their own licenses.
+
+Because the default binary links the GPL-2.0 driver, the combined work is distributed under GPL-2.0-only; see [NOTICE](NOTICE) for the full attribution. Building with `--no-default-features` omits the GPL-2.0 driver.
+
 ## License
 
 Released under the **GNU General Public License v2 (GPL-2.0-only)** — see [LICENSE](LICENSE). The default build links the vendored GPL-2.0 RTL8821AU driver in `vendor/rtl8821au/`, which makes the binary a combined GPL-2.0 work; `--no-default-features` drops it. Some sources derive from MIT-licensed upstream work; that notice is kept in [LICENSE-MIT](LICENSE-MIT) exactly as the MIT terms require, and [NOTICE](NOTICE) carries the full attribution together with the vendored driver and Realtek firmware licenses. Changes by NoirVector are © 2026 NoirVector.

@@ -2,7 +2,7 @@
 name = "mantis-cli"
 version = "0.6.0"
 edition = "2024"
-description = "WiFi security assessment toolkit for macOS and Linux (NoirVector)"
+description = "WiFi security assessment toolkit for macOS (NoirVector)"
 license = "GPL-2.0-only"
 
 # The library crate keeps the short name `mantis` so internal `mantis::` paths
