@@ -1,0 +1,35 @@
+# Build
+/target
+
+# macOS
+.DS_Store
+
+# Claude Code workspace
+.claude/
+
+# Capture/test files
+*.kismet
+*.pcap
+*.hccapx
+*.hc22000
+
+# CSVs (except OUI databases needed for build)
+*.csv
+!docs/*.csv
+
+# Third-party references (854M of vendor driver source)
+references/
+
+# Internal planning docs
+.planning/
+
+# Python tools/venv
+firmware-tools/
+
+# Local validation artifacts and personal launchers
+captures/
+TP-LINK-LOCAL.md
+*.command
+
+# Nested Cargo build dirs (e.g. scripts/modeswitch/target)
+**/target/

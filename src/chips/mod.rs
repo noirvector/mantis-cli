@@ -1,0 +1,82 @@
+//! Chip driver registry and dispatch.
+//!
+//! Matches the C pattern:
+//!   get_chip_ops(chip)  → create_driver(info)
+//!   extern chip_ops_t   → mod rtl8812bu, mod mt7921au, mod mt76x1
+//!
+//! To add a new chip:
+//!   1. Add VID/PID entries to KNOWN_ADAPTERS in core/chip.rs
+//!   2. Add ChipId variant in core/chip.rs
+//!   3. Create chips/new_chip.rs implementing ChipDriver
+//!   4. Add match arm in create_driver() below
+
+#[cfg(feature = "rtl8821au")]
+pub mod rtl8821au;
+mod rtl8822b_tables;
+mod rtl8812a_tables;
+mod rtl8812a_fw;
+mod rtl8852a_channel_switch;
+mod rtl8852a_init_ops;
+pub mod rtl8812au;
+pub mod rtl8812bu;
+pub mod rtl8852au;
+pub mod rtl8852bu;
+pub mod mt7921au;
+pub mod mt7612u;
+
+pub use rtl8812au::Rtl8812au;
+pub use rtl8812bu::Rtl8812bu;
+pub use rtl8852au::Rtl8852au;
+pub use rtl8852bu::Rtl8852bu;
+pub use mt7921au::Mt7921au;
+pub use mt7612u::Mt7612u;
+
+use crate::core::{ChipDriver, Result, Error};
+use crate::core::chip::ChipId;
+use crate::core::adapter::{AdapterInfo, UsbEndpoints};
+
+/// Create the appropriate chip driver for a discovered adapter.
+/// Matches get_chip_ops() dispatch from C implementation, but also handles
+/// USB open + endpoint discovery (since Rust drivers own their USB handle).
+///
+/// Flow: open USB → discover endpoints → construct chip-specific driver
+pub fn create_driver(info: &AdapterInfo) -> Result<(Box<dyn ChipDriver>, UsbEndpoints)> {
+    match info.chip {
+        ChipId::Rtl8821au => {
+            #[cfg(feature = "rtl8821au")]
+            {
+                let (driver, endpoints) = rtl8821au::Rtl8821au::open_usb(info.vid, info.pid)?;
+                Ok((Box::new(driver), endpoints))
+            }
+            #[cfg(not(feature = "rtl8821au"))]
+            { Err(Error::UnsupportedChip { vid: info.vid, pid: info.pid }) }
+        }
+        ChipId::Rtl8812au => {
+            let (driver, endpoints) = Rtl8812au::open_usb(info.vid, info.pid)?;
+            Ok((Box::new(driver), endpoints))
+        }
+        ChipId::Rtl8812bu => {
+            let (driver, endpoints) = Rtl8812bu::open_usb(info.vid, info.pid)?;
+            Ok((Box::new(driver), endpoints))
+        }
+        ChipId::Rtl8852au => {
+            let (driver, endpoints) = Rtl8852au::open_usb(info.vid, info.pid)?;
+            Ok((Box::new(driver), endpoints))
+        }
+        ChipId::Rtl8852bu => {
+            let (driver, endpoints) = Rtl8852bu::open_usb(info.vid, info.pid)?;
+            Ok((Box::new(driver), endpoints))
+        }
+        ChipId::Mt7921au => {
+            let (driver, endpoints) = Mt7921au::open_usb(info.vid, info.pid)?;
+            Ok((Box::new(driver), endpoints))
+        }
+        ChipId::Mt7612u => {
+            let (driver, endpoints) = Mt7612u::open_usb(info.vid, info.pid)?;
+            Ok((Box::new(driver), endpoints))
+        }
+        ChipId::Mt76x1 => {
+            Err(Error::UnsupportedChip { vid: info.vid, pid: info.pid })
+        }
+    }
+}

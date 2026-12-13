@@ -1,0 +1,46 @@
+Mantis CLI
+Copyright (c) 2026 NoirVector
+
+This product is licensed under the GNU General Public License, version 2
+(GPL-2.0-only). The full license text is in the LICENSE file.
+
+-------------------------------------------------------------------------------
+Why GPL-2.0
+-------------------------------------------------------------------------------
+
+The default build enables the `rtl8821au` feature, which compiles and links the
+vendored RTL8821AU userspace driver under `vendor/rtl8821au/`. That driver is
+licensed under GPL-2.0 (see `vendor/rtl8821au/LICENSE` and
+`vendor/rtl8821au/PROVENANCE.md`). Because the default binary is a combined work
+that links GPL-2.0 code, the project as a whole is distributed under GPL-2.0.
+
+Building with `--no-default-features` omits the GPL-2.0 driver. The Rust sources
+originally derived from the upstream MIT project (below) may be used under the
+terms of that MIT license when the GPL-2.0 driver is not linked; see LICENSE-MIT.
+
+-------------------------------------------------------------------------------
+Upstream MIT notice (retained as required by the MIT license)
+-------------------------------------------------------------------------------
+
+Portions of this software derive from the "mantis" project:
+
+    MIT License
+    Copyright (c) 2025-2026 RLabs Inc.
+
+The full MIT license text is preserved in the LICENSE-MIT file. NoirVector's
+own changes and additions are (c) 2026 NoirVector and are released under
+GPL-2.0-only together with the rest of the combined work.
+
+-------------------------------------------------------------------------------
+Vendored components
+-------------------------------------------------------------------------------
+
+vendor/rtl8821au/
+    RTL8821AU userspace driver, GPL-2.0.
+    Origin: https://github.com/jacobyoby/rtl8821au-macos
+    See vendor/rtl8821au/LICENSE, vendor/rtl8821au/PROVENANCE.md, and the
+    embedded firmware's Realtek redistribution license
+    (vendor/rtl8821au/LICENCE.rtlwifi_firmware.txt).
+
+Third-party Rust crates (including `rlabs-prism`, the published TUI framework)
+are pulled from crates.io and remain under their own respective licenses.

@@ -1,0 +1,70 @@
+[package]
+name = "mantis-cli"
+version = "0.6.0"
+edition = "2024"
+description = "WiFi security assessment toolkit for macOS and Linux (NoirVector)"
+license = "GPL-2.0-only"
+
+# The library crate keeps the short name `mantis` so internal `mantis::` paths
+# (used across src/ and the helper bins) stay unchanged. Only the published
+# package name and the user-facing binary are `mantis-cli`.
+[lib]
+name = "mantis"
+path = "src/lib.rs"
+
+# Primary user-facing binary.
+[[bin]]
+name = "mantis-cli"
+path = "src/main.rs"
+
+[dependencies]
+rusb = "0.9"
+rusb-async = "0.0.1-alpha"
+thiserror = "2"
+crossterm = "0.28"
+unicode-width = "0.2"
+prism = { package = "rlabs-prism", version = "0.1" }
+
+# Serialization — handshake persistence to disk (pure Rust)
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Crypto (RustCrypto family — pure Rust, no system deps)
+sha2 = "0.10"
+hmac = "0.12"
+aes = "0.8"
+cbc = "0.1"
+num-bigint = "0.4"
+num-traits = "0.2"
+num-integer = "0.1"
+bitflags = "2"
+libc = "0.2"
+getrandom = "0.2"
+
+# GPL-2.0 C backend. Enabled by default so every build detects the RTL8821AU
+# adapter; note the default binary therefore links the vendored GPL-2.0 driver.
+# Build a pure-MIT binary with `--no-default-features`.
+[features]
+default = ["rtl8821au"]
+# Pulls in libusb + the cc build of the vendored GPL-2.0 rtl8821au-macos driver.
+# Includes monitor RX and frame injection (parity with the 8812au).
+rtl8821au = []
+
+[build-dependencies]
+cc = "1"
+pkg-config = "0.3"
+
+[[bin]]
+name = "check_8821au"
+path = "src/bin/check_8821au.rs"
+required-features = ["rtl8821au"]
+
+[[bin]]
+name = "mantis-tx-lab"
+path = "src/bin/mantis_tx_lab.rs"
+required-features = ["rtl8821au"]
+
+[[bin]]
+name = "check_8821au_bands"
+path = "src/bin/check_8821au_bands.rs"
+required-features = ["rtl8821au"]
