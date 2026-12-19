@@ -50,10 +50,10 @@ The drivers live in the binary — nothing to load into the kernel. Six chipset 
 - **RTL8812AU** — 802.11ac, 2.4/5 GHz, production. *Alfa AWUS036ACH/AC, TP-Link Archer T4U V1/V2.*
 - **RTL8821AU** — 802.11ac, 2.4/5 GHz, production, **on by default**. *TP-Link Archer T2U Plus* (`2357:0120`); scope and license provenance in [docs/RTL8821AU.md](docs/RTL8821AU.md).
 - **RTL8852AU** — 802.11ax (WiFi 6), 2.4/5 GHz, production; needs the bundled `rtl8852au_fw.bin`. *Comfast CF-953AX, BrosTrend AX4L, ASUS USB-AX56.*
-- **MT7921AU** — 802.11ax (WiFi 6E), 2.4/5/6 GHz, production. *Fenvi FU-AX1800, COMFAST CF-952AX, Netgear A8000.*
+- **MT7921AU** — 802.11ax (WiFi 6E), 2.4/5/6 GHz, production; needs the bundled MediaTek MT7961 firmware. *Fenvi FU-AX1800, COMFAST CF-952AX, Netgear A8000.*
 - **MT7612U** — 802.11ac, 2.4/5 GHz, receive-only for now. *COMFAST CF-WU785AC, Netgear A6210.*
 
-Around 40 USB VID/PID pairs across these families are recognised; every chipset but the RTL8852AU carries its firmware on-chip.
+Around 40 USB VID/PID pairs across these families are recognised. Most chipsets carry their firmware on-chip; the RTL8852AU and MT7921AU load firmware that ships with mantis-cli (Realtek and MediaTek redistribution licenses are in the tree — see [NOTICE](NOTICE)).
 
 ## Cracking
 
@@ -112,6 +112,7 @@ mantis-cli stands on work by others, and tries to be explicit about it:
 
 - **Upstream.** Parts of the Rust sources derive from the MIT-licensed project by **RLabs Inc.** (© 2025–2026). That license is preserved verbatim in [LICENSE-MIT](LICENSE-MIT); NoirVector's own changes and additions are © 2026 NoirVector.
 - **Vendored driver.** The default build compiles and links the **RTL8821AU userspace driver** (GPL-2.0) in [`vendor/rtl8821au/`](vendor/rtl8821au/), originating from [jacobyoby/rtl8821au-macos](https://github.com/jacobyoby/rtl8821au-macos), with its own `LICENSE`, `PROVENANCE.md` and the embedded Realtek firmware redistribution license.
+- **Bundled firmware.** MT7921AU adapters load **MediaTek MT7961 firmware** shipped under [`src/chips/firmware/`](src/chips/firmware/), redistributed under MediaTek's firmware license ([`LICENCE.mediatek`](src/chips/firmware/LICENCE.mediatek)); these binaries are not covered by the GPL.
 - **Crates.** Third-party Rust crates — including `rlabs-prism`, the published TUI framework — come from crates.io under their own licenses.
 
 Because the default binary links the GPL-2.0 driver, the combined work is distributed under GPL-2.0-only; see [NOTICE](NOTICE) for the full attribution. Building with `--no-default-features` omits the GPL-2.0 driver.

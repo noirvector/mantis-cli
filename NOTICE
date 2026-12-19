@@ -42,5 +42,16 @@ vendor/rtl8821au/
     embedded firmware's Realtek redistribution license
     (vendor/rtl8821au/LICENCE.rtlwifi_firmware.txt).
 
+-------------------------------------------------------------------------------
+Bundled firmware
+-------------------------------------------------------------------------------
+
+src/chips/firmware/ and src/chips/runtime/firmware/
+    MediaTek MT7961 firmware (WIFI_RAM_CODE_MT7961_1.bin and
+    WIFI_MT7961_patch_mcu_1_2_hdr.bin), loaded by MT7921AU adapters at startup.
+    Redistributed under MediaTek's firmware license — see LICENCE.mediatek in
+    each of those directories. These binary firmware files are NOT covered by
+    the GPL; MediaTek grants redistribution for use with MediaTek chipsets.
+
 Third-party Rust crates (including `rlabs-prism`, the published TUI framework)
 are pulled from crates.io and remain under their own respective licenses.
